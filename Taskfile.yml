@@ -1,0 +1,29 @@
+version: '3'
+
+tasks:
+  default:
+    desc: List available tasks
+    cmds:
+      - task --list
+
+  build:
+    desc: Build solution in Release configuration
+    cmds:
+      - dotnet build OfflineAvMirror.slnx -c Release
+
+  test:
+    desc: Run unit test suite in Release configuration
+    cmds:
+      - dotnet test OfflineAvMirror.slnx -c Release
+
+  format:
+    desc: Verify C# code formatting
+    cmds:
+      - dotnet format OfflineAvMirror.slnx --verify-no-changes
+
+  check:
+    desc: Run format verification, build, and tests
+    cmds:
+      - task: format
+      - task: build
+      - task: test

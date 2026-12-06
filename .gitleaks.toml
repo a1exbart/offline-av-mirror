@@ -1,0 +1,11 @@
+# oss-pipeline-template: common-gitleaks v1
+title = "offline-av-mirror Gitleaks Configuration"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Synthetic test fixtures only (strict path + regex AND rules)"
+paths = [
+  '''(^|/)testdata/''',
+]
