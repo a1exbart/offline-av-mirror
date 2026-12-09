@@ -1,0 +1,37 @@
+# offline-av-mirror
+
+> Portable single-file .NET 10 / Avalonia GUI & CLI utility for mirroring Kaspersky (KESL 12.2/12.4, KES Windows 12.8.0.505/12.12.0.522 AES-56, plus extensible `config/profiles.json`) and Dr.Web (Linux & Windows) antivirus databases into air-gapped networks with incremental caching, cooperative pause, and zero-loss checkpoint resume.
+
+## Key Documentation
+- [README (English)](README.md): Quick start, CLI/GUI previews, benchmarks, design philosophy, and Cosign/SLSA verification.
+- [README (Russian)](README.ru.md): Full Russian documentation.
+- [Kaspersky Mirror Protocol](docs/kaspersky-protocol.md): XML parsing traps, two-level escaping, DSKM2 tag priority, KESL/KESW profile mappings, and atomic swap design.
+- [Dr.Web Mirror Protocol](docs/protocol.md): `X-DrWeb-Validate` admission, `zone.ini` / `drwzones.xml`, Linux `version2.lst`, and Windows XML/LZMA mirror layout.
+- [Security Policy](SECURITY.md): Vulnerability reporting and security invariants.
+- [Agent Skill](skills/offline-av-mirror/SKILL.md): Safe CLI workflow, custom profile authoring, and verification guardrails for coding agents.
+
+## Architecture
+- `src/OfflineAvMirror.Core/` (`IsTrimmable=true`, `IsAotCompatible=true`, zero reflection hacks):
+  - `Kaspersky/`: `KasperskyProfile`, `KasperskyProfileCatalog`, `KasperskyXmlParser`, `KasperskyAppMatcher`, `KasperskyPathNormalizer`, `KasperskyCrawler`, `KasperskyMirrorClient`, `KasperskyMirrorJob`.
+  - `State/`: `PauseController`, `MirrorStateStore` (`.stage/stage-state.json` checkpoint, hardlink/copy cache reuse, prune, atomic swap to `current/`).
+  - `Storage/`: `PortableHome` (`.offline-av-mirror-home`, reparse-point rejection), `AppSettingsStore` (remembered Dr.Web key/zone copies in `config/drweb/`).
+  - `Serialization/`: `CoreJsonContext` (`System.Text.Json` source generator).
+  - Dr.Web core: `MirrorJob`, `MirrorClient`, `UnixPlanner`, `WindowsPlanner`, `LicenseKey`, `Zone`, `ZoneLocator`, `ArchiveWriter`.
+- `src/OfflineAvMirror/`: Avalonia desktop UI (`MainWindow.*`, `AboutWindow.*`, `PortableBootstrap.cs`) and headless CLI (`Cli.cs`, `Cli.Kaspersky.cs`).
+- `tests/OfflineAvMirror.Core.Tests/`: Hermetic xUnit suite (no live network required).
+
+## CLI Surface
+- `offline-av-mirror` — launch desktop GUI (on Windows, bootstraps adjacent `OfflineAvMirror/` portable home).
+- `offline-av-mirror profiles list [--profiles FILE]` — print active Kaspersky profile pool.
+- `offline-av-mirror profiles export [--out FILE]` — write editable `profiles.json` template.
+- `offline-av-mirror update [--check] [--proxy HOST:PORT]` — check or apply SHA-256-verified GitHub Release self-update.
+- `offline-av-mirror download --vendor kaspersky --profile <id|all> [--merge] [--dry-run] [--jobs N] [--profiles FILE] [--archive] [--out DIR] [--proxy HOST:PORT]`
+- `offline-av-mirror download --vendor drweb [--line unix|windows] [--key FILE] [--zone FILE] [--resume] [--archive] [--out DIR] [--proxy HOST:PORT]`
+
+## Portable Home Layout
+- `config/settings.json` — GUI preferences.
+- `config/profiles.json` — custom/overridden Kaspersky profiles (merged onto built-in presets by `id`).
+- `config/drweb/` — remembered Dr.Web key & zone files (never exported into mirrors or archives).
+- `mirrors/kaspersky/<profile-id|combined>/current/` — ready-to-transfer mirror (`index/`, `updates/`, `updaters/`).
+- `mirrors/drweb/<unix|windows>/current/` — ready-to-transfer mirror (`vdb64/` or `Dr.Web Update Mirror/`).
+- `archives/` — optional `.tar.gz` / `.zip` archives with `.sha256` checksums.

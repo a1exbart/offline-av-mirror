@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 500" width="1120" height="500" role="img" aria-label="offline-av-mirror Avalonia GUI preview">
+  <rect width="1120" height="500" rx="14" fill="#1B1D1E" stroke="#33383B" stroke-width="1.5"/>
+
+  <!-- Top bar -->
+  <text x="32" y="48" fill="#ECEDEE" font-family="Segoe UI, Inter, sans-serif" font-size="22" font-weight="600">Download virus bases</text>
+  <text x="32" y="70" fill="#9AA0A4" font-family="Segoe UI, Inter, sans-serif" font-size="13">Downloads Kaspersky and Dr.Web offline updates with resume, pause, and SHA-256 verification.</text>
+
+  <!-- Right chrome controls -->
+  <rect x="976" y="26" width="36" height="28" rx="6" fill="#232628" stroke="#33383B"/>
+  <circle cx="994" cy="40" r="6" fill="none" stroke="#9AA0A4" stroke-width="1.6"/>
+  <rect x="1020" y="26" width="68" height="28" rx="6" fill="#232628" stroke="#33383B"/>
+  <text x="1054" y="44" text-anchor="middle" fill="#9AA0A4" font-family="Segoe UI, Inter, sans-serif" font-size="12">About</text>
+
+  <!-- Left column: Ready / Configuration -->
+  <g transform="translate(32, 94)">
+    <text x="0" y="14" fill="#9AA0A4" font-family="Segoe UI, Inter, sans-serif" font-size="12">Antivirus vendor</text>
+
+    <!-- Selected Kaspersky segment -->
+    <rect y="24" width="144" height="40" rx="8" fill="#1E3327" stroke="#4FDD88" stroke-width="2"/>
+    <text x="72" y="49" text-anchor="middle" fill="#8FE9B4" font-family="Segoe UI, Inter, sans-serif" font-size="14" font-weight="600">Kaspersky</text>
+
+    <!-- Unselected Dr.Web segment -->
+    <rect x="154" y="24" width="132" height="40" rx="8" fill="#232628" stroke="#33383B" stroke-width="1"/>
+    <text x="220" y="49" text-anchor="middle" fill="#ECEDEE" font-family="Segoe UI, Inter, sans-serif" font-size="14" font-weight="600">Dr.Web</text>
+
+    <!-- Profiles card -->
+    <rect y="78" width="520" height="248" rx="10" fill="#232628" stroke="#33383B" stroke-width="1"/>
+    <text x="16" y="104" fill="#9AA0A4" font-family="Segoe UI, Inter, sans-serif" font-size="12">Product versions to mirror</text>
+    <rect x="356" y="88" width="82" height="24" rx="5" fill="#2D3134" stroke="#454B4F"/>
+    <text x="397" y="104" text-anchor="middle" fill="#ECEDEE" font-family="Consolas, monospace" font-size="11">profiles.json</text>
+    <rect x="444" y="88" width="60" height="24" rx="5" fill="#2D3134" stroke="#454B4F"/>
+    <text x="474" y="104" text-anchor="middle" fill="#ECEDEE" font-family="Segoe UI, Inter, sans-serif" font-size="11">Reload</text>
+
+    <!-- Profile rows -->
+    <g font-family="Segoe UI, Inter, sans-serif">
+      <rect x="16" y="122" width="16" height="16" rx="4" fill="#4FDD88"/>
+      <path d="M20,130 L23,133 L29,126" stroke="#16211B" stroke-width="2" fill="none"/>
+      <text x="42" y="135" fill="#ECEDEE" font-size="13">KESL 12.2 (Linux x64) [kesl-12.2]</text>
+      <text x="42" y="151" fill="#6FE0A0" font-size="11">ready 2026-12-09 02:38 · 5,958 files</text>
+
+      <rect x="16" y="164" width="16" height="16" rx="4" fill="#4FDD88"/>
+      <path d="M20,172 L23,175 L29,168" stroke="#16211B" stroke-width="2" fill="none"/>
+      <text x="42" y="177" fill="#ECEDEE" font-size="13">KESL 12.4 (Linux x64) [kesl-12.4]</text>
+      <text x="42" y="193" fill="#6FE0A0" font-size="11">ready 2026-12-09 02:38 · 5,968 files</text>
+
+      <rect x="16" y="206" width="16" height="16" rx="4" fill="#4FDD88"/>
+      <path d="M20,214 L23,217 L29,210" stroke="#16211B" stroke-width="2" fill="none"/>
+      <text x="42" y="219" fill="#ECEDEE" font-size="13">KES Windows 12.8.0.505 (AES-56) [kesw-12.8-aes56]</text>
+      <text x="42" y="235" fill="#E5C07B" font-size="11">incomplete download (4,120 files ready to resume)</text>
+
+      <rect x="16" y="248" width="16" height="16" rx="4" fill="#4FDD88"/>
+      <path d="M20,256 L23,259 L29,252" stroke="#16211B" stroke-width="2" fill="none"/>
+      <text x="42" y="261" fill="#ECEDEE" font-size="13">KES Windows 12.12.0.522 (AES-56) [kesw-12.12-aes56]</text>
+      <text x="42" y="277" fill="#9AA0A4" font-size="11">not downloaded yet</text>
+
+      <rect x="16" y="296" width="16" height="16" rx="4" fill="#1E3327" stroke="#4FDD88"/>
+      <text x="42" y="309" fill="#ECEDEE" font-size="12">Combine selected profiles into one shared mirror (combined/)</text>
+    </g>
+
+    <!-- Workspace card -->
+    <rect y="338" width="520" height="54" rx="10" fill="#232628" stroke="#33383B"/>
+    <text x="16" y="358" fill="#9AA0A4" font-family="Segoe UI, Inter, sans-serif" font-size="11">Workspace folder</text>
+    <text x="16" y="378" fill="#ECEDEE" font-family="Consolas, monospace" font-size="12">D:\AirGap\OfflineAvMirror</text>
+    <rect x="434" y="351" width="70" height="28" rx="6" fill="#2D3134" stroke="#454B4F"/>
+    <text x="469" y="369" text-anchor="middle" fill="#ECEDEE" font-family="Segoe UI, Inter, sans-serif" font-size="12">Choose...</text>
+  </g>
+
+  <!-- Right column: Live Download + Pause/Resume state -->
+  <g transform="translate(580, 94)">
+    <text x="0" y="14" fill="#9AA0A4" font-family="Segoe UI, Inter, sans-serif" font-size="12">Active mirror transfer (cooperative pause &amp; checkpoint resume)</text>
+
+    <rect y="24" width="508" height="368" rx="10" fill="#232628" stroke="#33383B"/>
+    <text x="22" y="64" fill="#ECEDEE" font-family="Segoe UI, Inter, sans-serif" font-size="20" font-weight="600">Downloading</text>
+
+    <!-- Progress track -->
+    <rect x="22" y="84" width="464" height="8" rx="4" fill="#33383B"/>
+    <rect x="22" y="84" width="326" height="8" rx="4" fill="#4FDD88"/>
+
+    <text x="22" y="116" fill="#ECEDEE" font-family="Consolas, monospace" font-size="13">updates/kdbl/x64l/base184c.kdc</text>
+    <text x="22" y="138" fill="#9AA0A4" font-family="Consolas, monospace" font-size="12">[kesl-12.4] 4120/5845 · cached 3200, net 920 (214 MB)</text>
+
+    <!-- Portable home layout preview inside right card -->
+    <rect x="22" y="162" width="464" height="156" rx="8" fill="#1B1D1E" stroke="#33383B"/>
+    <g font-family="Consolas, DejaVu Sans Mono, monospace" font-size="12">
+      <text x="38" y="186" fill="#8FE9B4">OfflineAvMirror/</text>
+      <text x="38" y="206" fill="#9AA0A4">  config/settings.json, profiles.json, drweb/</text>
+      <text x="38" y="226" fill="#ECEDEE">  mirrors/kaspersky/kesl-12.4/current/  (atomic swap)</text>
+      <text x="38" y="246" fill="#E5C07B">  mirrors/kaspersky/kesw-12.8-aes56/.stage/ (resume)</text>
+      <text x="38" y="266" fill="#9AA0A4">  mirrors/drweb/unix/current/vdb64/</text>
+      <text x="38" y="286" fill="#9AA0A4">  archives/kaspersky-kesl-12.4.tar.gz + .sha256</text>
+    </g>
+
+    <!-- Action buttons -->
+    <rect x="22" y="336" width="96" height="34" rx="7" fill="#1E3327" stroke="#4FDD88"/>
+    <text x="70" y="357" text-anchor="middle" fill="#8FE9B4" font-family="Segoe UI, Inter, sans-serif" font-size="13" font-weight="600">Pause</text>
+
+    <rect x="128" y="336" width="174" height="34" rx="7" fill="#2D3134" stroke="#454B4F"/>
+    <text x="215" y="357" text-anchor="middle" fill="#ECEDEE" font-family="Segoe UI, Inter, sans-serif" font-size="13">Stop &amp; save progress</text>
+
+    <rect x="386" y="336" width="100" height="34" rx="7" fill="#4FDD88"/>
+    <text x="436" y="357" text-anchor="middle" fill="#16211B" font-family="Segoe UI, Inter, sans-serif" font-size="13" font-weight="700">Download</text>
+  </g>
+</svg>
