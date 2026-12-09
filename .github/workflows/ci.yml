@@ -102,6 +102,18 @@ jobs:
             -p:InformationalVersion="0.0.0-ci.${GITHUB_RUN_NUMBER}+${GITHUB_SHA::7}" \
             -o artifacts/${{ matrix.rid }}
 
+      - name: Smoke-test trimmed linux-x64 single-file binary
+        if: matrix.rid == 'linux-x64'
+        run: |
+          set -euo pipefail
+          BIN="artifacts/linux-x64/offline-av-mirror"
+          TMP_PROFILES="$(mktemp --suffix=.json)"
+          trap 'rm -f "${TMP_PROFILES}"' EXIT
+          "${BIN}" --version
+          "${BIN}" profiles list
+          "${BIN}" profiles export --out "${TMP_PROFILES}"
+          "${BIN}" profiles list --profiles "${TMP_PROFILES}"
+
   release:
     name: Signed Release (Keyless Cosign, SPDX SBOM & SLSA Provenance)
     runs-on: ubuntu-latest
@@ -176,6 +188,12 @@ jobs:
           mkdir -p artifacts/release
           cp "artifacts/linux-x64/offline-av-mirror" "artifacts/release/offline-av-mirror-linux-x64"
           cp "artifacts/win-x64/offline-av-mirror.exe" "artifacts/release/offline-av-mirror-win-x64.exe"
+          TMP_PROFILES="$(mktemp --suffix=.json)"
+          trap 'rm -f "${TMP_PROFILES}"' EXIT
+          "artifacts/release/offline-av-mirror-linux-x64" --version
+          "artifacts/release/offline-av-mirror-linux-x64" profiles list
+          "artifacts/release/offline-av-mirror-linux-x64" profiles export --out "${TMP_PROFILES}"
+          "artifacts/release/offline-av-mirror-linux-x64" profiles list --profiles "${TMP_PROFILES}"
           (cd artifacts/release && sha256sum * > SHA256SUMS.txt)
 
       - name: Generate SPDX SBOM (Syft)
