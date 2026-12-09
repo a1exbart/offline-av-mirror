@@ -1,38 +1,79 @@
-<!-- One palette for both themes. No colour is ever set from C#: everything is
-     painted through these brushes, so a theme switch takes effect everywhere.
-     The dark set is chosen rather than inverted — the same green looks toxic on
-     a dark background and the red of a failure stops being readable. -->
+<!-- Unified light & dark palette tokens with offline-av-mirror green accent.
+     Every colour is bound via DynamicResource so theme switching updates live. -->
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <ResourceDictionary.ThemeDictionaries>
 
     <ResourceDictionary x:Key="Light">
-      <SolidColorBrush x:Key="AppBg"        Color="#FFFFFF" />
-      <SolidColorBrush x:Key="AppCard"      Color="#FBFBFD" />
-      <SolidColorBrush x:Key="AppBorder"    Color="#E3E3E8" />
-      <SolidColorBrush x:Key="AppBorderHot" Color="#B9BAC2" />
-      <SolidColorBrush x:Key="AppInk"       Color="#1B1B1F" />
-      <SolidColorBrush x:Key="AppMuted"     Color="#6B6B76" />
-      <SolidColorBrush x:Key="AppAccent"    Color="#3ECF77" />
-      <SolidColorBrush x:Key="AppAccentBg"  Color="#E8F5EC" />
-      <SolidColorBrush x:Key="AppAccentInk" Color="#14532D" />
-      <SolidColorBrush x:Key="AppOk"        Color="#1F6B3A" />
-      <SolidColorBrush x:Key="AppDanger"    Color="#B3261E" />
+      <SolidColorBrush x:Key="AppBg"             Color="#F5F6F8" />
+      <SolidColorBrush x:Key="AppCard"           Color="#FFFFFF" />
+      <SolidColorBrush x:Key="AppSurfaceAlt"     Color="#EEF0F3" />
+      <SolidColorBrush x:Key="AppSunken"         Color="#E6E8EC" />
+      <SolidColorBrush x:Key="AppBorder"         Color="#DFE2E7" />
+      <SolidColorBrush x:Key="AppBorderHot"      Color="#B4B9C2" />
+      <SolidColorBrush x:Key="AppInk"            Color="#1B1C20" />
+      <SolidColorBrush x:Key="AppMuted"          Color="#5F6370" />
+      <SolidColorBrush x:Key="AppDisabled"       Color="#A9AEB7" />
+
+      <SolidColorBrush x:Key="AppAccent"         Color="#1E7B45" />
+      <SolidColorBrush x:Key="AppAccentHover"    Color="#196A3B" />
+      <SolidColorBrush x:Key="AppAccentPressed"  Color="#145730" />
+      <SolidColorBrush x:Key="AppAccentBg"       Color="#E7F4EC" />
+      <SolidColorBrush x:Key="AppAccentSelected" Color="#D7EFE0" />
+      <SolidColorBrush x:Key="AppAccentInk"      Color="#14532D" />
+      <SolidColorBrush x:Key="AppOnAccent"       Color="#FFFFFF" />
+
+      <SolidColorBrush x:Key="AppOk"             Color="#1E7B45" />
+      <SolidColorBrush x:Key="AppOkBg"           Color="#E7F4EC" />
+      <SolidColorBrush x:Key="AppWarn"           Color="#8A5A00" />
+      <SolidColorBrush x:Key="AppWarnBg"         Color="#FDF3DC" />
+      <SolidColorBrush x:Key="AppDanger"         Color="#B3261E" />
+      <SolidColorBrush x:Key="AppDangerBg"       Color="#FBEAE9" />
+      <SolidColorBrush x:Key="AppInfo"           Color="#1F5FBF" />
+      <SolidColorBrush x:Key="AppInfoBg"         Color="#E8F0FC" />
     </ResourceDictionary>
 
     <ResourceDictionary x:Key="Dark">
-      <SolidColorBrush x:Key="AppBg"        Color="#1B1D1E" />
-      <SolidColorBrush x:Key="AppCard"      Color="#232628" />
-      <SolidColorBrush x:Key="AppBorder"    Color="#33383B" />
-      <SolidColorBrush x:Key="AppBorderHot" Color="#4C5357" />
-      <SolidColorBrush x:Key="AppInk"       Color="#ECEDEE" />
-      <SolidColorBrush x:Key="AppMuted"     Color="#9AA0A4" />
-      <SolidColorBrush x:Key="AppAccent"    Color="#4FDD88" />
-      <SolidColorBrush x:Key="AppAccentBg"  Color="#1E3327" />
-      <SolidColorBrush x:Key="AppAccentInk" Color="#8FE9B4" />
-      <SolidColorBrush x:Key="AppOk"        Color="#6FE0A0" />
-      <SolidColorBrush x:Key="AppDanger"    Color="#FF8A80" />
+      <SolidColorBrush x:Key="AppBg"             Color="#1A1C1F" />
+      <SolidColorBrush x:Key="AppCard"           Color="#23262A" />
+      <SolidColorBrush x:Key="AppSurfaceAlt"     Color="#2B2F34" />
+      <SolidColorBrush x:Key="AppSunken"         Color="#151719" />
+      <SolidColorBrush x:Key="AppBorder"         Color="#363B41" />
+      <SolidColorBrush x:Key="AppBorderHot"      Color="#4E555D" />
+      <SolidColorBrush x:Key="AppInk"            Color="#ECEEF0" />
+      <SolidColorBrush x:Key="AppMuted"          Color="#A3A9B1" />
+      <SolidColorBrush x:Key="AppDisabled"       Color="#5A6068" />
+
+      <SolidColorBrush x:Key="AppAccent"         Color="#3ECF77" />
+      <SolidColorBrush x:Key="AppAccentHover"    Color="#52DA88" />
+      <SolidColorBrush x:Key="AppAccentPressed"  Color="#2EB965" />
+      <SolidColorBrush x:Key="AppAccentBg"       Color="#1C3326" />
+      <SolidColorBrush x:Key="AppAccentSelected" Color="#224130" />
+      <SolidColorBrush x:Key="AppAccentInk"      Color="#8FE9B4" />
+      <SolidColorBrush x:Key="AppOnAccent"       Color="#0F2417" />
+
+      <SolidColorBrush x:Key="AppOk"             Color="#6FDC9C" />
+      <SolidColorBrush x:Key="AppOkBg"           Color="#1C3326" />
+      <SolidColorBrush x:Key="AppWarn"           Color="#F2C14E" />
+      <SolidColorBrush x:Key="AppWarnBg"         Color="#3A2E12" />
+      <SolidColorBrush x:Key="AppDanger"         Color="#FF8A80" />
+      <SolidColorBrush x:Key="AppDangerBg"       Color="#3A2321" />
+      <SolidColorBrush x:Key="AppInfo"           Color="#8AB4F8" />
+      <SolidColorBrush x:Key="AppInfoBg"         Color="#1C2A40" />
     </ResourceDictionary>
 
   </ResourceDictionary.ThemeDictionaries>
+
+  <!-- Align Fluent native CheckBox / ProgressBar accent with brand green. -->
+  <Color x:Key="SystemAccentColor">#1E7B45</Color>
+  <Color x:Key="SystemAccentColorDark1">#196A3B</Color>
+  <Color x:Key="SystemAccentColorDark2">#145730</Color>
+  <Color x:Key="SystemAccentColorDark3">#0F4224</Color>
+  <Color x:Key="SystemAccentColorLight1">#3ECF77</Color>
+  <Color x:Key="SystemAccentColorLight2">#6FDC9C</Color>
+  <Color x:Key="SystemAccentColorLight3">#A5ECC1</Color>
+
+  <CornerRadius x:Key="RadiusControl">4</CornerRadius>
+  <CornerRadius x:Key="RadiusCard">6</CornerRadius>
+  <x:Double x:Key="ControlHeight">32</x:Double>
 </ResourceDictionary>

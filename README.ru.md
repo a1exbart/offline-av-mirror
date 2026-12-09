@@ -1,158 +1,216 @@
-# offline-av-mirror
+<div align="center">
 
-Скачать вирусные базы на машине с интернетом, перенести их на машину без сети и
-обновить её там.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
+  <img alt="offline-av-mirror — Портативная GUI и CLI утилита для офлайн-зеркал Kaspersky и Dr.Web" src="assets/banner-light.svg" width="100%">
+</picture>
 
-*English version: [README.md](README.md).*
+<p>
+  <a href="README.md">English</a> · <strong>Русский</strong>
+</p>
 
-Один самодостаточный файл для Windows и Linux: окно для тех, кому нужно окно, и
-консольный режим для тех, кому нужен он. Ставить ничего не надо ни на одной из
-машин, и на обновляемой машине ничего не остаётся.
+<p>
+  <a href="https://github.com/a1exbart/offline-av-mirror/releases"><img src="https://img.shields.io/github/v/release/a1exbart/offline-av-mirror?style=flat-square&color=1f6b3a&label=release" alt="Release"></a>
+  <a href="https://github.com/a1exbart/offline-av-mirror/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/a1exbart/offline-av-mirror/ci.yml?style=flat-square&color=1f6b3a&label=ci" alt="CI Status"></a>
+  <a href="global.json"><img src="https://img.shields.io/badge/.NET-10%20LTS%20%7C%20C%23%2014-1f2229?style=flat-square" alt=".NET 10 LTS"></a>
+  <a href="https://github.com/a1exbart/offline-av-mirror/releases"><img src="https://img.shields.io/badge/targets-win--x64%20%7C%20linux--x64-1f2229?style=flat-square" alt="Targets"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-1f6b3a?style=flat-square" alt="Apache-2.0 License"></a>
+</p>
 
-Программа разговаривает по протоколу обновлений продуктов **Dr.Web** и
-раскладывает файлы так, как их ждут собственные средства этих продуктов. *(Dr.Web
-— товарный знак ООО «Доктор Веб». Проект не связан с правообладателем, им не
-поддерживается и не одобрен. Нужна ваша действующая лицензия; без неё программа
-доступа не даёт.)*
+<p>
+  <a href="#быстрый-старт">Быстрый старт</a> ·
+  <a href="#интерфейс">CLI и GUI</a> ·
+  <a href="#архитектура">Архитектура</a> ·
+  <a href="#профили-и-замеры">Профили и замеры</a> ·
+  <a href="#философия-и-границы">Границы</a> ·
+  <a href="#проверка-подлинности-сборки">Проверка подписи</a> ·
+  <a href="#документация-и-лицензия">Документация</a>
+</p>
 
-## Зачем
+</div>
 
-Машинам в изолированных сетях всё равно нужны свежие базы. Обычный ответ —
-поднять зеркало на сервере с интернетом; обычная действительность — один
-инженер, одна флешка и машина за воздушным зазором. Это короткий путь: скачать
-здесь, отвезти, обновить там.
+---
 
-## Что делает
+Скачивайте антивирусные базы **Kaspersky** (`KESL 12.2 / 12.4`, `KES Windows 12.8.0.505 / 12.12.0.522 AES-56` плюс расширяемый пул в `config/profiles.json`) и **Dr.Web** (Linux / Windows) на машине с интернетом, переносите их через воздушный зазор и обновляйте изолированные хосты штатным обновлением из папки.
 
-- Скачивает вирусные базы линии обновлений **той машины, которую вы обновляете**
-  — продуктов для Linux или для Windows.
-- Раскладывает их папкой-зеркалом в вендорском виде, и офлайновая машина
-  принимает их своей штатной процедурой обновления из папки.
-- По желанию пакует результат в один архив с файлом `.sha256` рядом.
-- Сверяет каждый файл с контрольной суммой и размером из индекса зеркала и не
-  оставляет ничего, если скачивание оборвалось.
+Один самодостаточный файл (`~22 МБ` для Windows, ничего не нужно устанавливать) с графическим окном Avalonia и скриптовым CLI.
 
-## Чего не делает
+*(Kaspersky и Dr.Web — товарные знаки соответствующих правообладателей. Это независимая утилита с открытым исходным кодом, не связанная с вендорами.)*
 
-Не устанавливает, не обновляет и не настраивает антивирус, не меняет настройки и
-не трогает антивирус на машине, где запущена. Она скачивает файлы.
+## Быстрый старт
 
-## Что нужно
+### Графическое окно (GUI)
 
-- **Действующий лицензионный ключ** (`drweb32.key`) обновляемой машины. Зеркало
-  пускает клиента по контрольной сумме этого файла; без неё не отдаётся ничего.
-- **Файл зоны** этой же машины — он задаёт линию обновлений, а линия принадлежит
-  установленной сборке продукта и угадыванию не подлежит:
-  - Linux: `/var/opt/drweb.com/drl/bases/zone.ini`
-  - Windows: `drwzones.xml` из каталога данных продукта
-- Доступ в интернет на машине, где идёт скачивание.
+Скачайте `offline-av-mirror-win-x64.exe` (или `offline-av-mirror-linux-x64`) из [GitHub Releases](https://github.com/a1exbart/offline-av-mirror/releases) и запустите без параметров:
 
-Оба файла находятся сами, если лежат рядом с программой, и любой из них можно
-указать кнопкой **Выбрать…** в окне или параметрами `--key` / `--zone` в
-консоли. На Linux, если рядом файла зоны нет, берётся зона антивируса этой
-машины — и в окне прямо сказано, что источник именно такой. Это удобно, когда
-обновляете машину, за которой сидите, но это неверная линия, если базы едут на
-другую сборку: смотрите, что написано в окне.
+- При первом запуске GUI на Windows программа сама создаст рядом подпапку `OfflineAvMirror/` (`config/`, `mirrors/`, `archives/`), аккуратно перенесёт туда `.exe` и откроется оттуда — все зеркала, профили и запомненный ключ Dr.Web всегда лежат в одном месте.
+- Выберите **Kaspersky** или **Dr.Web**, отметьте нужные версии и нажмите **Скачать**. Кнопки **Пауза / Продолжить** и **Прервать (сохранить прогресс)** позволяют остановить загрузку в любой момент и докачать с места остановки.
 
-## Как пользоваться
-
-### Окно
-
-Запустите программу без параметров. Выберите линию (Linux или Windows),
-проверьте ключ, зону и каталог, отметьте *упаковать в один архив*, если
-результат поедет одним файлом, и нажмите **Скачать**.
-
-### Консоль
+### Консоль (CLI)
 
 ```console
-$ offline-av-mirror download --out /media/usb --archive
-offline-av-mirror 1.0.0
-Лицензия: № 123456, действует до 23.08.2029
-Зона:     unix/…/vdb64
-Каталог:  /media/usb
-  [1/46] drw11000.vdb
-  …
-Готово: /media/usb/av-bases-unix-20260920-1530.tar.gz
-258 МБ · файлов в наборе: 46
+# Посмотреть пул профилей Kaspersky и проверить живой CDN (без скачивания баз)
+$ offline-av-mirror profiles list
+$ offline-av-mirror download --vendor kaspersky --profile all --dry-run
+
+# Скачать выбранные профили в mirrors/kaspersky/<id>/current/
+$ offline-av-mirror download --vendor kaspersky --profile kesl-12.4 --profile kesw-12.12-aes56 --out /media/usb
+
+# Объединить все выбранные профили в одно общее зеркало + упаковать архив с .sha256
+$ offline-av-mirror download --vendor kaspersky --profile all --merge --archive --out /media/usb
+
+# Выгрузить шаблон profiles.json для добавления или правки версий без пересборки
+$ offline-av-mirror profiles export --out /media/usb/config/profiles.json
+
+# Dr.Web (слотовый режим с докачкой и запоминанием ключа/зоны)
+$ offline-av-mirror download --vendor drweb --line unix --resume --archive --out /media/usb
+
+# Проверить или установить обновление с GitHub Releases (с проверкой SHA-256)
+$ offline-av-mirror update --check
 ```
+
+<details>
+<summary><b>Справка по параметрам CLI и кодам возврата</b></summary>
 
 | Параметр | Смысл |
 | --- | --- |
-| `--out КАТАЛОГ` | куда положить результат (по умолчанию — текущая папка) |
-| `--key ФАЙЛ` | лицензионный ключ (по умолчанию — `drweb32.key` рядом с программой) |
-| `--zone ФАЙЛ` | файл зоны с обновляемой машины |
-| `--line unix\|windows` | какую линию искать, если `--zone` не задан |
-| `--archive` | упаковать в один архив с файлом `.sha256` |
-| `--proxy ХОСТ:ПОРТ` | ходить через HTTP-прокси |
+| `--vendor kaspersky\|drweb` | Вендор (определяется автоматически при `--profile` или `--merge`) |
+| `--profile ID` | Идентификатор профиля Kaspersky (можно передавать несколько раз или `all`) |
+| `--merge` | Объединить выбранные профили в `mirrors/kaspersky/combined/current/` |
+| `--profiles ФАЙЛ` | Свой `profiles.json` для добавления, настройки или отключения версий |
+| `--dry-run` | Пройти XML-индексы Kaspersky и вывести состав без скачивания файлов |
+| `--jobs N` | Количество параллельных потоков Kaspersky (по умолчанию `16`) |
+| `--out КАТАЛОГ` | Рабочая папка / каталог вывода (по умолчанию — текущий) |
+| `--key ФАЙЛ` | Лицензионный ключ Dr.Web (по умолчанию — сохранённый `config/drweb/drweb32.key` или `drweb32.key`) |
+| `--zone ФАЙЛ` | Файл зоны Dr.Web (`zone.ini` / `drwzones.xml`) |
+| `--line unix\|windows` | Линия Dr.Web, если `--zone` не задан (по умолчанию `unix`) |
+| `--resume` | Сохранять чекпоинт `.stage/stage-state.json` для докачки Dr.Web |
+| `--archive` | Упаковать готовое зеркало в `.tar.gz` / `.zip` с файлом `.sha256` |
+| `--proxy ХОСТ:ПОРТ` | Ходить через HTTP-прокси |
 
-Коды возврата: `0` — готово, `1` — отказ, `2` — ошибка в параметрах, `130` —
-прервано.
+Коды возврата: `0` — готово, `1` — ошибка, `2` — неверные параметры, `130` — прервано (прогресс сохранён в `.stage/` для Kaspersky и Dr.Web `--resume`). Переменная `OFFLINE_AV_MIRROR_LANG=ru` или `en` переопределяет язык.
 
-Язык интерфейса берётся из системы (русский и английский); переопределяется
-переменной `OFFLINE_AV_MIRROR_LANG=ru` или `en`.
+</details>
 
-## Что получается
+---
 
-```
-av-bases-unix-20260920-1530/        линия Linux
-└── vdb64/
-    ├── version2.lst
-    └── …
+## Интерфейс
 
-av-bases-windows-20260920-1530/     линия Windows
-└── Dr.Web Update Mirror/
-    └── …
-```
+### CLI (`profiles list` и живой `--dry-run`)
 
-На обновляемой машине:
+<img src="assets/cli-preview.svg" alt="Превью CLI offline-av-mirror: список профилей и dry-run" width="100%">
 
-- **Linux:** `drweb-ctl update --from /путь/к/av-bases-unix-20260920-1530`
-- **Windows:** указать продукту в качестве источника обновлений распакованную
-  папку `Dr.Web Update Mirror`.
+### Окно Avalonia GUI (Kaspersky / Dr.Web, пауза и докачка)
 
-Если просили архив — сначала сверьте его: `sha256sum -c <архив>.sha256`.
+<img src="assets/gui-preview.svg" alt="Превью графического окна offline-av-mirror" width="100%">
 
-### Если машина не принимает базы
+---
 
-Три ответа вендорской утилиты стоит знать заранее — все три встречены на живых
-машинах.
+## Архитектура
 
-- **«Operation is already in progress»** — продукт держит признак начатого
-  обновления, и он переживает то обновление, которое его поставило. Сбросить и
-  повторить: `drweb-ctl update --Stop`, затем та же команда `update --from`.
-- **«Permission denied … Make sure that user drweb has access»** — служба
-  работает от своего пользователя и не может прочитать папку внутри чужого
-  домашнего каталога. Положите папку туда, где её видно (`/var/tmp`, примонтированный
-  носитель), и дайте права: `chmod -R a+rX`.
-- **«Virus databases are not loaded»** в ответ `drweb-ctl baseinfo` — это
-  состояние движка в памяти, а не дисков. Сразу после обновления это нормально и
-  ничего не говорит о только что положенных базах. Правду говорит файл
-  `/var/opt/drweb.com/bases/timestamp`: сверьте его до и после.
+```mermaid
+flowchart LR
+    CDN["Зеркала вендоров\nKaspersky dnl-01..19 (16 потоков)\nDr.Web (X-DrWeb-Validate)"]
+    STAGE["Рабочая зона .stage/\nАтомарная запись .part -> move\nstage-state.json + PauseController"]
+    CACHE["Инкрементальный кэш\nHardlink / копия неизменных файлов\nиз current/ (2:DSKM2 > 1:DSKM > Date)"]
+    CURRENT["Готовое зеркало current/\nАтомарный swap через current.prev\nВсегда консистентно"]
+    AIRGAP["Перенос в air-gap\nПапка или .tar.gz/.zip + .sha256\nОфлайн-обновление KESL / KESW / Dr.Web"]
 
-Строка `Zone DWS skipped` в выводе ожидаема: утилита зеркалит вирусные базы, а не
-дополнительную группу веб-рейтингов.
-
-## Ограничения, о которых стоит знать
-
-- Вендор подписывает свои индексы, и **проверить эти подписи программа не может**
-  — открытый ключ не опубликован. Целостность держится на sha256 и размере
-  каждого файла, взятых из индекса, который получен с адреса из вашего же
-  подписанного файла зоны.
-- Для линии Windows зеркалится только группа вирусных баз (`vdb`). Компоненты
-  самой программы намеренно не скачиваются: обновление продукта — отдельное
-  решение, а на аттестованной установке обычно запрещённое.
-- Лицензионный ключ читается локально. На зеркало уходит только его контрольная
-  сумма, как того требует протокол; сам ключ в результат не копируется и в
-  журнал не пишется.
-
-## Сборка из исходников
-
-```console
-$ dotnet publish src/OfflineAvMirror -c Release -r linux-x64   # или win-x64
+    CDN --> STAGE
+    CACHE -.->|"0 байт по сети"| STAGE
+    STAGE -->|"Prune + Проверка + Swap"| CURRENT
+    CURRENT -->|"USB / Архив"| AIRGAP
 ```
 
-Нужен только .NET 10 SDK. Тесты: `dotnet test`.
+### Структура рабочей папки `OfflineAvMirror/`
 
-## Лицензия
+```text
+OfflineAvMirror/
+├── config/
+│   ├── settings.json                   сохранённые настройки GUI
+│   ├── profiles.json                   редактируемый пул версий Kaspersky
+│   └── drweb/                          запомненный ключ и зоны (не попадают в зеркало/архив)
+├── mirrors/
+│   ├── kaspersky/
+│   │   ├── kesl-12.2/current/          index/ + updates/ + updaters/
+│   │   ├── kesl-12.4/current/
+│   │   ├── kesw-12.8-aes56/current/
+│   │   ├── kesw-12.12-aes56/current/
+│   │   └── combined/current/           при включённом --merge
+│   └── drweb/
+│       ├── unix/current/vdb64/
+│       └── windows/current/Dr.Web Update Mirror/
+└── archives/                           опциональные .tar.gz / .zip + .sha256
+```
 
-[Apache 2.0](LICENSE). Без гарантий, см. разделы 7 и 8.
+---
+
+## Профили и замеры
+
+| Профиль / Линия | Продукт | Внутренняя версия в каталоге | Живой crawl CDN | Объём и особенности |
+| --- | --- | --- | --- | --- |
+| `kesl-12.2` | KESL 12.2 (Linux x64) | `KSLS 12.2.0.2412` | `119` XML + `5 839` файлов | `blst=True`, `msi=0`, только Linux x64 базы |
+| `kesl-12.4` | KESL 12.4 (Linux x64) | `KSLS 12.4.0.1225` | `123` XML + `5 845` файлов | **`868 MiB`**, холодный `03:43`, повтор `00:04`, офлайн `BasesApplied` за `29s` |
+| `kesw-12.8-aes56` | KES Windows 12.8.0.505 (AES-56) | `KES 21.20.8.505` | `197` XML + `12 126` файлов | `blst=True`, `msi=0` (MSI-апгрейды `KES11_CM56` выключены по умолчанию) |
+| `kesw-12.12-aes56` | KES Windows 12.12.0.522 (AES-56) | `KES 21.24.8.522` | `197` XML + `12 127` файлов | `blst=True`, `msi=0` (MSI-апгрейды `KES11_CM56` выключены по умолчанию) |
+| `combined` (`--merge`) | Все 4 профиля Kaspersky вместе | Общий `index/` + union `updates/` | `237` XML + `17 068` файлов | **−53% дублирования файлов** против раздельных папок |
+| `drweb` (`unix` / `windows`) | Dr.Web Linux и Windows | `zone.ini` / `drwzones.xml` | По индексу зоны | SHA-256 и размер каждого файла, докачка через `.stage/` |
+
+- **Размер бинарника:** `22 МБ` (`win-x64`, `PublishSingleFile` + `PublishTrimmed`, `OfflineAvMirror.Core` 100% trim/AOT-clean).
+- **Применение на изолированной машине:**
+  - **Kaspersky (KESL):** `kesl-control --set-settings 6 --add-source /путь/к/current && kesl-control --start-task 6`
+  - **Kaspersky (KES Windows / KSC):** указать `mirrors/kaspersky/<профиль>/current/` как источник задачи обновления
+  - **Dr.Web (Linux):** `drweb-ctl update --from /путь/к/mirrors/drweb/unix/current`
+  - **Dr.Web (Windows):** указать папку `Dr.Web Update Mirror` в настройках обновления из папки
+
+---
+
+## Философия и границы
+
+### Где утилита раскрывается лучше всего
+
+- **Изолированные и сертифицированные контуры:** переносятся только проверенные антивирусные базы и чёрные списки — исполняемые файлы на целевых машинах не меняются (`KES11_CM56` MSI-апгрейды и Dr.Web `comps` отключены по умолчанию).
+- **Нестабильные каналы и перенос на флешке:** каждый скачанный файл фиксируется в `.stage/stage-state.json`; папка `current/` обновляется атомарно только после полного завершения и очистки устаревших файлов.
+- **Никакой установки:** один файл на Windows и Linux плюс редактируемый `config/profiles.json` для расширения пула версий.
+
+### Осознанные ограничения (Non-Goals)
+
+- **Не устанавливает и не настраивает антивирус:** программа только скачивает и проверяет файлы.
+- **Без встроенных ключей и обхода лицензий:** публичные зеркала Kaspersky не требуют ключа; Dr.Web требует ваш действующий `drweb32.key` (запоминается локально в `config/drweb/`, никогда не пишется в логи, зеркала и архивы).
+- **Ноль телеметрии:** никакой аналитики, фоновых служб и обращений к сторонним серверам.
+
+---
+
+## Проверка подлинности сборки
+
+Каждый релиз на GitHub публикует `SHA256SUMS.txt`, keyless-подписи Sigstore Cosign (`.bundle`), SPDX-2.3 SBOM (`.spdx.json`) и GitHub SLSA Build Provenance:
+
+```bash
+# 1. Проверить контрольную сумму SHA-256
+sha256sum -c SHA256SUMS.txt --ignore-missing
+
+# 2. Проверить подпись Keyless Sigstore Cosign (OIDC)
+cosign verify-blob \
+  --bundle offline-av-mirror-linux-x64.bundle \
+  --certificate-identity-regexp '^https://github\.com/a1exbart/offline-av-mirror/\.github/workflows/ci\.yml@refs/(tags/v.*|heads/main)$' \
+  --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' \
+  offline-av-mirror-linux-x64
+
+# 3. Проверить GitHub SLSA Build Provenance
+gh attestation verify offline-av-mirror-linux-x64 --repo a1exbart/offline-av-mirror
+```
+
+---
+
+## Документация и лицензия
+
+- **Спецификации протоколов:** [Протокол зеркал Kaspersky](docs/kaspersky-protocol.md) · [Протокол зеркал Dr.Web](docs/protocol.md)
+- **Контекст для AI-агентов:** [llms.txt](llms.txt) · [Agent Skill](skills/offline-av-mirror/SKILL.md)
+- **Безопасность и вклад:** [SECURITY.md](SECURITY.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [CHANGELOG.md](CHANGELOG.md) · [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
+
+```bash
+task check   # dotnet format --verify-no-changes + Release-сборка + xUnit-тесты
+```
+
+Распространяется по лицензии [Apache-2.0](LICENSE). См. также [NOTICE](NOTICE).

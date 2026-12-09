@@ -1,28 +1,67 @@
-<!-- Cards, segments and header buttons. Colours come from Palette.axaml through
-     DynamicResource, so the theme switches live. -->
+<!-- Industrial surfaces, typography, badges, banners, segments, and buttons.
+     All colours come from Palette.axaml via DynamicResource. -->
 <Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
+  <!-- Surfaces -->
   <Style Selector="Border.card">
     <Setter Property="Background" Value="{DynamicResource AppCard}" />
     <Setter Property="BorderBrush" Value="{DynamicResource AppBorder}" />
     <Setter Property="BorderThickness" Value="1" />
-    <Setter Property="CornerRadius" Value="8" />
-    <Setter Property="Padding" Value="16,12" />
+    <Setter Property="CornerRadius" Value="{StaticResource RadiusCard}" />
+    <Setter Property="Padding" Value="16,14" />
   </Style>
 
+  <Style Selector="Border.row-item">
+    <Setter Property="Background" Value="{DynamicResource AppBg}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource AppBorder}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{StaticResource RadiusControl}" />
+    <Setter Property="Padding" Value="10,8" />
+  </Style>
+  <Style Selector="Border.row-item:pointerover">
+    <Setter Property="BorderBrush" Value="{DynamicResource AppBorderHot}" />
+  </Style>
+
+  <Style Selector="Border.metric">
+    <Setter Property="Background" Value="{DynamicResource AppBg}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource AppBorder}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{StaticResource RadiusControl}" />
+    <Setter Property="Padding" Value="12,8" />
+  </Style>
+
+  <!-- Typography -->
+  <Style Selector="TextBlock.h1">
+    <Setter Property="FontSize" Value="20" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{DynamicResource AppInk}" />
+  </Style>
+  <Style Selector="TextBlock.h2">
+    <Setter Property="FontSize" Value="15" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{DynamicResource AppInk}" />
+  </Style>
+  <Style Selector="TextBlock.overline">
+    <Setter Property="FontSize" Value="11" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="LetterSpacing" Value="0.5" />
+    <Setter Property="Foreground" Value="{DynamicResource AppMuted}" />
+  </Style>
   <Style Selector="TextBlock.label">
     <Setter Property="Foreground" Value="{DynamicResource AppMuted}" />
     <Setter Property="FontSize" Value="12" />
   </Style>
   <Style Selector="TextBlock.value">
     <Setter Property="FontSize" Value="14" />
+    <Setter Property="Foreground" Value="{DynamicResource AppInk}" />
     <Setter Property="TextWrapping" Value="Wrap" />
     <Setter Property="Margin" Value="0,2,0,0" />
   </Style>
-  <Style Selector="TextBlock.h1">
-    <Setter Property="FontSize" Value="20" />
-    <Setter Property="FontWeight" Value="SemiBold" />
+  <Style Selector="TextBlock.mono">
+    <Setter Property="FontFamily" Value="Cascadia Mono,Consolas,DejaVu Sans Mono,monospace" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="Foreground" Value="{DynamicResource AppMuted}" />
   </Style>
   <Style Selector="TextBlock.danger">
     <Setter Property="Foreground" Value="{DynamicResource AppDanger}" />
@@ -31,66 +70,196 @@
     <Setter Property="Foreground" Value="{DynamicResource AppOk}" />
   </Style>
 
-  <!-- Two choices, both visible at once: a segmented control, not a drop-down.
-       The selected one is marked by a class rather than a toggle state — the
-       Fluent theme repaints ToggleButton its own way and the selection was
-       invisible on a real machine. -->
+  <!-- Status pills & chips -->
+  <Style Selector="Border.chip">
+    <Setter Property="Background" Value="{DynamicResource AppSurfaceAlt}" />
+    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="Padding" Value="6,2" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Border.chip TextBlock">
+    <Setter Property="FontFamily" Value="Cascadia Mono,Consolas,DejaVu Sans Mono,monospace" />
+    <Setter Property="FontSize" Value="11" />
+    <Setter Property="Foreground" Value="{DynamicResource AppMuted}" />
+  </Style>
+
+  <Style Selector="Border.badge">
+    <Setter Property="CornerRadius" Value="10" />
+    <Setter Property="Padding" Value="9,3" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Border.badge TextBlock">
+    <Setter Property="FontSize" Value="11" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="Border.badge.ok">
+    <Setter Property="Background" Value="{DynamicResource AppOkBg}" />
+  </Style>
+  <Style Selector="Border.badge.ok TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource AppOk}" />
+  </Style>
+  <Style Selector="Border.badge.warn">
+    <Setter Property="Background" Value="{DynamicResource AppWarnBg}" />
+  </Style>
+  <Style Selector="Border.badge.warn TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource AppWarn}" />
+  </Style>
+  <Style Selector="Border.badge.muted">
+    <Setter Property="Background" Value="{DynamicResource AppSurfaceAlt}" />
+  </Style>
+  <Style Selector="Border.badge.muted TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource AppMuted}" />
+  </Style>
+
+  <!-- Semantic banners -->
+  <Style Selector="Border.banner">
+    <Setter Property="CornerRadius" Value="{StaticResource RadiusControl}" />
+    <Setter Property="Padding" Value="12,9" />
+    <Setter Property="BorderThickness" Value="1" />
+  </Style>
+  <Style Selector="Border.banner.danger">
+    <Setter Property="Background" Value="{DynamicResource AppDangerBg}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource AppDanger}" />
+  </Style>
+  <Style Selector="Border.banner.danger TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource AppDanger}" />
+  </Style>
+  <Style Selector="Border.banner.ok">
+    <Setter Property="Background" Value="{DynamicResource AppOkBg}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource AppOk}" />
+  </Style>
+  <Style Selector="Border.banner.ok TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource AppOk}" />
+  </Style>
+
+  <!-- Segments (2-choice toggle cards) -->
   <Style Selector="Border.seg">
     <Setter Property="Background" Value="{DynamicResource AppCard}" />
     <Setter Property="BorderBrush" Value="{DynamicResource AppBorder}" />
     <Setter Property="BorderThickness" Value="1" />
-    <Setter Property="CornerRadius" Value="8" />
-    <Setter Property="Padding" Value="16,10" />
+    <Setter Property="CornerRadius" Value="{StaticResource RadiusControl}" />
+    <Setter Property="Padding" Value="14,8" />
+    <Setter Property="Cursor" Value="Hand" />
   </Style>
   <Style Selector="Border.seg:pointerover">
     <Setter Property="BorderBrush" Value="{DynamicResource AppBorderHot}" />
   </Style>
   <Style Selector="Border.seg.on">
-    <Setter Property="Background" Value="{DynamicResource AppAccentBg}" />
+    <Setter Property="Background" Value="{DynamicResource AppAccentSelected}" />
     <Setter Property="BorderBrush" Value="{DynamicResource AppAccent}" />
-    <Setter Property="BorderThickness" Value="2" />
-    <Setter Property="Padding" Value="15,9" />
   </Style>
-  <Style Selector="Border.seg > StackPanel > TextBlock">
+  <Style Selector="Border.seg TextBlock">
     <Setter Property="Foreground" Value="{DynamicResource AppInk}" />
   </Style>
-  <Style Selector="Border.seg.on > StackPanel > TextBlock">
+  <Style Selector="Border.seg.on TextBlock">
     <Setter Property="Foreground" Value="{DynamicResource AppAccentInk}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
   </Style>
   <Style Selector="Border.seg Path">
     <Setter Property="Stroke" Value="{DynamicResource AppMuted}" />
     <Setter Property="StrokeThickness" Value="1.6" />
   </Style>
   <Style Selector="Border.seg.on Path">
-    <Setter Property="Stroke" Value="{DynamicResource AppOk}" />
+    <Setter Property="Stroke" Value="{DynamicResource AppAccent}" />
   </Style>
 
-  <!-- Header buttons: no border, and no focus rectangle — on an 18x18 icon the
-       Fluent focus adorner reads as a rendering defect. -->
+  <!-- Buttons: unified Fluent-friendly styling -->
+  <Style Selector="Button">
+    <Setter Property="CornerRadius" Value="{StaticResource RadiusControl}" />
+    <Setter Property="MinHeight" Value="{StaticResource ControlHeight}" />
+    <Setter Property="Padding" Value="14,0" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Background" Value="{DynamicResource AppCard}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource AppBorder}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Foreground" Value="{DynamicResource AppInk}" />
+  </Style>
+  <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource AppSurfaceAlt}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource AppBorderHot}" />
+    <Setter Property="Foreground" Value="{DynamicResource AppInk}" />
+  </Style>
+  <Style Selector="Button:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource AppSurfaceAlt}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource AppBorder}" />
+    <Setter Property="Foreground" Value="{DynamicResource AppDisabled}" />
+  </Style>
+
+  <Style Selector="Button.primary /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource AppAccent}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource AppAccent}" />
+    <Setter Property="Foreground" Value="{DynamicResource AppOnAccent}" />
+  </Style>
+  <Style Selector="Button.primary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource AppAccentHover}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource AppAccentHover}" />
+    <Setter Property="Foreground" Value="{DynamicResource AppOnAccent}" />
+  </Style>
+  <Style Selector="Button.primary:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource AppAccentPressed}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource AppAccentPressed}" />
+  </Style>
+  <Style Selector="Button.primary:disabled /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource AppSurfaceAlt}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource AppBorderHot}" />
+    <Setter Property="Foreground" Value="{DynamicResource AppDisabled}" />
+  </Style>
+
+  <Style Selector="Button.danger /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="BorderBrush" Value="{DynamicResource AppDanger}" />
+    <Setter Property="Foreground" Value="{DynamicResource AppDanger}" />
+  </Style>
+  <Style Selector="Button.danger:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource AppDangerBg}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource AppDanger}" />
+    <Setter Property="Foreground" Value="{DynamicResource AppDanger}" />
+  </Style>
+
+  <Style Selector="Button.subtle /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource AppAccentInk}" />
+  </Style>
+  <Style Selector="Button.subtle:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource AppAccentBg}" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource AppAccentInk}" />
+  </Style>
+
+  <Style Selector="Button.mini">
+    <Setter Property="MinHeight" Value="26" />
+    <Setter Property="Padding" Value="9,0" />
+    <Setter Property="FontSize" Value="12" />
+  </Style>
+
   <Style Selector="Button.chrome">
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="BorderThickness" Value="0" />
     <Setter Property="Foreground" Value="{DynamicResource AppMuted}" />
-    <Setter Property="Padding" Value="10,6" />
-    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="Padding" Value="10,0" />
+    <Setter Property="MinHeight" Value="{StaticResource ControlHeight}" />
+    <Setter Property="CornerRadius" Value="{StaticResource RadiusControl}" />
     <Setter Property="FocusAdorner" Value="{x:Null}" />
   </Style>
   <Style Selector="Button.chrome /template/ ContentPresenter#PART_ContentPresenter">
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="BorderThickness" Value="0" />
-    <Setter Property="CornerRadius" Value="6" />
   </Style>
   <Style Selector="Button.chrome:pointerover /template/ ContentPresenter#PART_ContentPresenter">
-    <Setter Property="Background" Value="{DynamicResource AppCard}" />
+    <Setter Property="Background" Value="{DynamicResource AppSurfaceAlt}" />
     <Setter Property="BorderThickness" Value="0" />
-  </Style>
-  <Style Selector="Button.chrome:pressed /template/ ContentPresenter#PART_ContentPresenter">
-    <Setter Property="Background" Value="{DynamicResource AppAccentBg}" />
-    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Foreground" Value="{DynamicResource AppInk}" />
   </Style>
   <Style Selector="Button.chrome Path">
     <Setter Property="Stroke" Value="{DynamicResource AppMuted}" />
     <Setter Property="StrokeThickness" Value="1.6" />
+  </Style>
+
+  <!-- ProgressBar -->
+  <Style Selector="ProgressBar">
+    <Setter Property="Foreground" Value="{DynamicResource AppAccent}" />
+    <Setter Property="Background" Value="{DynamicResource AppSunken}" />
+    <Setter Property="CornerRadius" Value="4" />
   </Style>
 
 </Styles>

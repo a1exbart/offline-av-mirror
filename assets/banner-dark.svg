@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" role="img" aria-label="offline-av-mirror dark banner">
+  <defs>
+    <linearGradient id="bgDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141816"/>
+      <stop offset="55%" stop-color="#1B1F1D"/>
+      <stop offset="100%" stop-color="#16211B"/>
+    </linearGradient>
+    <linearGradient id="accentBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3ECF77"/>
+      <stop offset="100%" stop-color="#1F6B3A"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="280" rx="16" fill="url(#bgDark)" stroke="#2C3530" stroke-width="1.5"/>
+
+  <!-- Subtle air-gap divider across the right side -->
+  <line x1="860" y1="36" x2="860" y2="244" stroke="#2C6B47" stroke-width="2" stroke-dasharray="8 8" opacity="0.55"/>
+
+  <!-- Brand mark derived from assets/icon.svg -->
+  <g transform="translate(56, 62)">
+    <rect width="156" height="156" rx="34" fill="#16211B" stroke="#2C6B47" stroke-width="2"/>
+    <line x1="24" y1="78" x2="132" y2="78" stroke="#2C6B47" stroke-width="5" stroke-linecap="round" stroke-dasharray="11 11"/>
+    <path d="M78 24 V63" stroke="#4FDD88" stroke-width="11" stroke-linecap="round"/>
+    <path d="M56 91 L78 115 L100 91" stroke="#4FDD88" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <path d="M34 119 V129 H122 V119" stroke="#4FDD88" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </g>
+
+  <!-- Title & tagline -->
+  <text x="248" y="114" fill="#ECEDEE" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="44" font-weight="700" letter-spacing="-0.8">offline-av-mirror</text>
+  <rect x="248" y="128" width="120" height="4" rx="2" fill="url(#accentBar)"/>
+  <text x="248" y="164" fill="#B7C0BA" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="19">Portable single-file GUI &amp; CLI mirror for Kaspersky and Dr.Web air-gap updates</text>
+
+  <!-- Capability pills -->
+  <g font-family="Consolas, DejaVu Sans Mono, monospace" font-size="13" font-weight="600">
+    <rect x="248" y="188" width="176" height="30" rx="6" fill="#1E3327" stroke="#2C6B47" stroke-width="1"/>
+    <text x="262" y="208" fill="#8FE9B4">KESL 12.2 / 12.4</text>
+
+    <rect x="436" y="188" width="210" height="30" rx="6" fill="#1E3327" stroke="#2C6B47" stroke-width="1"/>
+    <text x="450" y="208" fill="#8FE9B4">KES Win 12.8 / 12.12</text>
+
+    <rect x="658" y="188" width="166" height="30" rx="6" fill="#232628" stroke="#33383B" stroke-width="1"/>
+    <text x="674" y="208" fill="#ECEDEE">Dr.Web Linux / Win</text>
+  </g>
+
+  <!-- Right-side architecture badges -->
+  <g transform="translate(894, 58)" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="13">
+    <rect width="256" height="44" rx="8" fill="#232628" stroke="#33383B"/>
+    <circle cx="22" cy="22" r="5" fill="#4FDD88"/>
+    <text x="38" y="27" fill="#ECEDEE">16-stream parallel CDN</text>
+
+    <rect y="58" width="256" height="44" rx="8" fill="#232628" stroke="#33383B"/>
+    <circle cx="22" cy="80" r="5" fill="#4FDD88"/>
+    <text x="38" y="85" fill="#ECEDEE">Pause &amp; zero-loss resume</text>
+
+    <rect y="116" width="256" height="44" rx="8" fill="#232628" stroke="#33383B"/>
+    <circle cx="22" cy="138" r="5" fill="#4FDD88"/>
+    <text x="38" y="143" fill="#ECEDEE">DSKM2 + SHA-256 + SLSA</text>
+  </g>
+</svg>

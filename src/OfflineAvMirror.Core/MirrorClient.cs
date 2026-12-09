@@ -3,6 +3,8 @@ using System.Net.NetworkInformation;
 using System.Security.Cryptography;
 using System.Text;
 
+using OfflineAvMirror.Core.State;
+
 using static OfflineAvMirror.Core.Localization;
 
 namespace OfflineAvMirror.Core;
@@ -55,9 +57,16 @@ public sealed class MirrorClient : IDisposable
     /// Download a file, verify size and SHA-256, and only then give it its final
     /// name. A file that failed verification never sits under the right name.
     /// </summary>
+    public Task DownloadAsync(Uri url, string destination, string sha256, long size,
+        Action<long>? bytesRead, CancellationToken ct) =>
+        DownloadAsync(url, destination, sha256, size, bytesRead, pause: null, ct);
+
     public async Task DownloadAsync(Uri url, string destination, string sha256, long size,
-        Action<long>? bytesRead, CancellationToken ct)
+        Action<long>? bytesRead, PauseController? pause, CancellationToken ct)
     {
+        if (pause is not null)
+            await pause.WaitIfPausedAsync(ct).ConfigureAwait(false);
+
         Directory.CreateDirectory(Path.GetDirectoryName(destination)!);
         var partial = destination + ".part";
 
@@ -73,6 +82,9 @@ public sealed class MirrorClient : IDisposable
                     int read;
                     while ((read = await net.ReadAsync(buffer, ct).ConfigureAwait(false)) > 0)
                     {
+                        if (pause is not null)
+                            await pause.WaitIfPausedAsync(ct).ConfigureAwait(false);
+
                         await file.WriteAsync(buffer.AsMemory(0, read), ct).ConfigureAwait(false);
                         bytesRead?.Invoke(read);
                     }
