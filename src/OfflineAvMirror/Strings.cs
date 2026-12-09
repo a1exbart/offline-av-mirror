@@ -12,17 +12,15 @@ namespace OfflineAvMirror;
 /// single file built with invariant globalization, where satellite assemblies
 /// would never be loaded. XAML binds these with <c>{x:Static}</c>.
 /// </remarks>
-public static class Strings
+public static partial class Strings
 {
     public static string AppTitle => T("Offline AV Mirror", "Offline AV Mirror");
 
     public static string WindowTitle => T("Offline AV Mirror — virus bases", "Offline AV Mirror — вирусные базы");
 
-    public static string Headline => T("Download virus bases", "Загрузка вирусных баз");
-
     public static string Subtitle => T(
-        "Downloads updates on this machine so they can be carried to a machine without internet access.",
-        "Скачивает обновления на этой машине, чтобы перенести их на машину без доступа в интернет.");
+        "Downloads Kaspersky and Dr.Web offline updates with resume, pause, and SHA-256 verification.",
+        "Скачивает офлайн-обновления Kaspersky и Dr.Web с докачкой, паузой и проверкой SHA-256.");
 
     public static string About => T("About", "О программе");
 
@@ -125,12 +123,10 @@ public static class Strings
     public static string AboutWhatItDoes => T("WHAT IT DOES", "ЧТО ДЕЛАЕТ");
 
     public static string AboutWhatItDoesText => T(
-        "Downloads virus bases from the vendor's update mirror using your own license and lays them out "
-        + "as a mirror folder, so an offline machine can take them with its usual update-from-folder procedure. "
-        + "Both product lines are supported: Linux and Windows.",
-        "Скачивает вирусные базы с зеркала обновлений вендора по вашей лицензии и раскладывает их папкой-зеркалом, "
-        + "которую офлайновая машина принимает своей штатной процедурой обновления из папки. "
-        + "Поддерживаются обе линии: Linux и Windows.");
+        "Downloads virus bases for Kaspersky (KESL / KES Windows) and Dr.Web (Linux / Windows) and lays them out "
+        + "as ready-to-transfer offline mirrors with incremental caching, pause/resume, and SHA-256 verification.",
+        "Скачивает вирусные базы для Kaspersky (KESL / KES Windows) и Dr.Web (Linux / Windows) и раскладывает их "
+        + "в готовые офлайн-зеркала с инкрементальным кэшем, паузой/докачкой и проверкой SHA-256.");
 
     public static string AboutWhatItDoesNot => T("WHAT IT DOES NOT DO", "ЧЕГО НЕ ДЕЛАЕТ");
 
@@ -143,23 +139,20 @@ public static class Strings
     public static string AboutKeyTitle => T("LICENSE KEY", "ЛИЦЕНЗИОННЫЙ КЛЮЧ");
 
     public static string AboutKeyText => T(
-        "The key is read on this machine and is never copied into the result. Only its checksum is sent to the "
-        + "mirror — without it the mirror serves nothing. The key itself is never sent anywhere and never logged.",
-        "Ключ читается на этой машине и в результат не копируется. На зеркало передаётся только его контрольная "
-        + "сумма — без неё зеркало ничего не отдаёт. Сам ключ никуда не отправляется и в журнал не пишется.");
+        "Kaspersky public mirrors need no license key. For Dr.Web, the key is read locally (and can be remembered in "
+        + "config/drweb/) and is never copied into mirrors or archives; only its hash is sent for mirror admission.",
+        "Публичные зеркала Kaspersky не требуют ключа. Для Dr.Web ключ читается локально (может запоминаться в "
+        + "config/drweb/) и никогда не попадает в зеркало или архив — на сервер передаётся только его хеш.");
 
     public static string AboutIntegrity => T("INTEGRITY", "ЦЕЛОСТНОСТЬ");
 
     public static string AboutIntegrityText => T(
-        "Every file is checked against the checksum and size declared by the mirror index. An incomplete set never "
-        + "becomes a result: if the download breaks or is stopped, what was fetched is removed.",
-        "Каждый файл сверяется с контрольной суммой и размером из индекса зеркала. Неполный набор результатом не "
-        + "становится: при обрыве или отмене скачанное удаляется.");
+        "Downloads are staged in .stage/ with per-file checkpoints and atomically swapped into current/ only after "
+        + "completion. Kaspersky files carry embedded DSKM/DSKM2 signatures; Dr.Web files are checked by SHA-256.",
+        "Загрузка идёт в .stage/ с сохранением чекпоинтов и атомарно переключается в current/ только после завершения. "
+        + "Файлы Kaspersky защищены подписями DSKM/DSKM2, файлы Dr.Web сверяются по SHA-256.");
 
-    public static string Trademark => T(
-        "Dr.Web is a trademark of Doctor Web, Ltd. This program is not a Doctor Web product and is not affiliated "
-        + "with or endorsed by them.",
-        "Dr.Web — товарный знак ООО «Доктор Веб». Эта программа не является продуктом «Доктор Веб» и не связана с ним.");
+    public static string Trademark => AllTrademarks;
 
     public static string LicenseExpires(DateTime? expires) => expires is null
         ? T("no expiry date in the key", "срок действия в ключе не указан")

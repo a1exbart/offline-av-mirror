@@ -11,8 +11,22 @@ public static partial class Program
     {
         ArgumentNullException.ThrowIfNull(args);
 
-        if (args.Length == 0)
-            return Gui.Run(args);
+        if (AppSelfUpdater.IsApplyInvocation(args))
+            return AppSelfUpdater.RunApplyHelper(args);
+
+        if (AppSelfUpdater.IsCleanupInvocation(args))
+        {
+            AppSelfUpdater.HandlePostCleanup(args);
+            return Gui.Run([]);
+        }
+
+        if (args.Length == 0 || PortableBootstrap.IsParentCleanupInvocation(args))
+        {
+            if (PortableBootstrap.Prepare(args))
+                return 0;
+
+            return Gui.Run([]);
+        }
 
         AttachToParentConsole();
         return Cli.Run(args);
