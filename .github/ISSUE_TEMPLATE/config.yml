@@ -1,8 +1,14 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Protocol & Usage Documentation
+  - name: Documentation & Profiles (EN / RU)
     url: https://github.com/a1exbart/offline-av-mirror#readme
-    about: Read the quick start, profile pool guide, and offline transfer instructions before opening an issue.
+    about: Read quick start, Kaspersky profile pool, and Dr.Web air-gap transfer guides first.
+  - name: Private Support & FAQ (Telegram, RU / EN)
+    url: https://t.me/a1go_support_bot?start=offline-av-mirror
+    about: Self-service FAQ or private ticket bridge for corporate proxy/log troubleshooting.
+  - name: Release Updates & Discussion
+    url: https://t.me/hardened_stack
+    about: Follow release announcements and engineering updates across a1go.dev projects.
   - name: Security Vulnerability Report
     url: https://github.com/a1exbart/offline-av-mirror/security/advisories/new
     about: Report path traversal, integrity bypass, or credential handling issues privately.
